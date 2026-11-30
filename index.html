@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IZTIC — Operated by OLLIN OS</title>
@@ -509,6 +511,10 @@
     if(host==='ollinos.com')return Object.assign({},OLLIN_BRAND);
     if(host.indexOf('spyglasspartners')>=0)return {brandPrimary:'#2B1B54',brandAccent:'#E0457B',brandBg:'#FFFFFF',brandText:'#20262E'};
     try{
+      var api=await fetch('/api/brand?url='+encodeURIComponent(url));
+      if(api.ok){var data=await api.json();if(data&&data.brandPrimary)return data;}
+    }catch(e){}
+    try{
       var response=await fetch(url,{method:'GET',mode:'cors'});
       if(!response.ok)throw new Error('scan_failed');
       return chooseWebsiteColors(await response.text());
@@ -521,7 +527,7 @@
     var brand=await requestBrandExtraction(url);
     d('pullBrandBtn').disabled=false;
     if(brand)setBrand(brand,'Brand proposal loaded. Review and approve the colors before export.');
-    else{o.brandStatus.textContent='This site blocks browser scanning. Manual colors still work; the production OLLIN connector will scan it server-side.';save();}
+    else{o.brandStatus.textContent='Couldn\'t read colors from that site. Pick them manually with the swatches below.';save();}
   }
   function render(){
     applyBrand();
@@ -630,7 +636,7 @@
   });
   d('clearphoto').addEventListener('click',function(){photoData="";d('rphoto').value="";renderPhoto();save();});
   d('printBtn').addEventListener('click',function(){if(persistProject('Approved'))window.print();});
-  d('resetBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}lastDecision=null;currentProjectId=null;Object.keys(els).forEach(function(k){if(k==='visible')setVisible([]);else if(BLANK[k]!=null)els[k].value=BLANK[k];});photoData="";d('rphoto').value="";d('decision').classList.remove('show');document.querySelectorAll('.step').forEach(function(step){step.open=false;});o.brandStatus.textContent='IZTIC colors remain until an output brand is approved.';renderPhoto();updateCanvasState();render();note.textContent='Fresh workspace ready';});
+  d('resetBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}usage={included:5,used:0,bonus:0};try{localStorage.setItem(USAGE_KEY,JSON.stringify(usage));}catch(e){}renderUsage();lastDecision=null;currentProjectId=null;Object.keys(els).forEach(function(k){if(k==='visible')setVisible([]);else if(BLANK[k]!=null)els[k].value=BLANK[k];});photoData="";d('rphoto').value="";d('decision').classList.remove('show');document.querySelectorAll('.step').forEach(function(step){step.open=false;});o.brandStatus.textContent='IZTIC colors remain until an output brand is approved.';renderPhoto();updateCanvasState();render();note.textContent='Fresh workspace ready';});
   document.querySelectorAll('.step').forEach(function(step){step.addEventListener('toggle',function(){if(step.open)document.querySelectorAll('.step').forEach(function(other){if(other!==step)other.open=false;});});});
   load();renderPhoto();renderUsage();renderLibrary();renderCaptures();updateCanvasState();render();if(lastDecision)d('decision').classList.add('show');
 })();

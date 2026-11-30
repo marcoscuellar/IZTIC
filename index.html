@@ -213,6 +213,9 @@
   @media (max-width:860px){ .homehero{ padding:26px 22px 28px !important; } .homehero{ padding-top:108px !important; } .homehero::after{ width:62px; height:81px; top:22px; right:22px; transform:none; opacity:1; } .homeactions{ margin-right:0; } .homeh1{ font-size:40px !important; } }
   .sheet{ width:8.5in; max-width:100%; background:var(--brand-bg,#fff); color:var(--brand-text,var(--ink)); box-shadow:var(--shadow); border-radius:5px; overflow:hidden; }
   .sheet .scap,.sheet .shum,.sheet .repcard,.sheet .cc,.sheet .rcwrap{ background-color:var(--brand-bg,#fff); }
+  /* CUEPA Ink Glow (brand book, Nov 9): soft palette glows + grain on dark bands */
+  .sheet .sh.glow-ink,.sheet .sf.glow-ink{ background:radial-gradient(60% 80% at 88% 6%,#0E7490 0%,rgba(14,116,144,0) 100%),radial-gradient(65% 90% at 6% 100%,#0F766E 0%,rgba(15,118,110,0) 100%),radial-gradient(35% 45% at 60% 65%,rgba(45,212,191,.16) 0%,rgba(45,212,191,0) 100%),#080B0F !important; position:relative; isolation:isolate; }
+  .sheet .sh.glow-ink::after,.sheet .sf.glow-ink::after{ content:""; position:absolute; inset:0; border:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity:.14; mix-blend-mode:overlay; pointer-events:none; z-index:-1; }
   .sheet .sh{ background:linear-gradient(125deg,color-mix(in srgb,var(--navy) 82%,#000) 0%,var(--navy) 100%); }
   .sheet .sdata{ background:color-mix(in srgb,var(--navy) 7%,var(--brand-bg,#fff)); }
   .sheet .qt-unused{ background:color-mix(in srgb,var(--brass) 13%,var(--brand-bg,#fff)); border-left-color:var(--brass); }
@@ -464,7 +467,7 @@
 <script>
 (function(){
   function d(id){return document.getElementById(id);}
-  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v5";
+  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v6";
 
   /* ---------- Brand Manager: default brands (editable in the Brands tab) ---------- */
   var DEFAULT_BRANDS=[
@@ -491,7 +494,7 @@
      voice:'A sharp senior rep. Short declaratives, sure, and honest about what is not known. Name the business moment, not the feature. Keep the person in charge. No hype, no exclamation marks, no emoji. Closes with: Let’s talk.',
      cta:'Let’s talk.',ctaSub:'Let’s show you the signals it will find for {client}.',
      phone:'',email:'',web:'ollinos.com'},
-    {id:'cuepa',name:'CUEPA',wordmark:'CUEPA',sub:'Making room for more.',website:'https://makingcuepa.com',
+    {id:'cuepa',name:'CUEPA',wordmark:'CUEPA',sub:'Making room for more.',website:'https://makingcuepa.com',glow:true,
      logo:{viewBox:'0 -2235 11109 2980',svg:'<g transform="translate(-305.1,-2540.0) scale(17.95)"><path d="M155.2 146.3 A72 72 0 1 1 155.2 53.7 A17 17 0 0 1 129.1 75.6 A38 38 0 1 0 129.1 124.4" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g><rect x="3385" y="-1937" width="80" height="2384" fill="currentColor" opacity=".35"/><path transform="translate(4104.5,0)" d="M788 20C1225 20 1446 -290 1466 -544H1056C1036 -417 946 -332 798 -332C600 -332 486 -471 486 -744C486 -1004 597 -1158 800 -1158C950 -1158 1038 -1073 1054 -946H1464C1427 -1306 1159 -1510 788 -1510C387 -1510 70 -1242 70 -744C70 -249 379 20 788 20ZM2269 18C2652 18 2913 -195 2913 -536V-1490H2509V-570C2509 -431 2409 -332 2269 -332C2131 -332 2031 -431 2031 -570V-1490H1627V-536C1627 -195 1884 18 2269 18ZM3105 0H4175V-326H3509V-594H4123V-912H3509V-1164H4179V-1490H3105ZM4360 0H4764V-442H4988C5328 -442 5556 -642 5556 -962C5556 -1280 5334 -1490 5002 -1490H4360ZM4764 -756V-1166H4906C5049 -1166 5134 -1091 5134 -962C5134 -836 5049 -756 4906 -756ZM5468 0H5920L6002 -286H6460L6546 0H7004L6503 -1490H5951ZM6088 -588C6140 -770 6182 -964 6223 -1159C6268 -964 6316 -770 6370 -588Z" fill="currentColor"/>'},
      colors:{brandPrimary:'#080B0F',brandAccent:'#2DD4BF',brandBg:'#FFFFFF',brandText:'#080B0F',accentInk:'#0F766E'},
      headline:'AI takes the busywork. You keep the decisions*.*',
@@ -594,14 +597,14 @@
     var cta=(b.cta||'Let’s talk.').replace('{client}',n||'your team').replace(/\{client\}’s/,'');
     var no=0;function sec(){no++;return (no<10?'0':'')+no;}
     var h='';
-    h+='<div class="sh"><div class="brandrow"><div class="wordmark"><div class="wm">'+(b.logo?logoSvg(b,26,'#fff'):'<span class="glass">'+esc(b.wordmark||b.name)+'</span>')+'</div><div class="wmsub">'+esc((b.sub||'').toUpperCase())+'</div></div></div>';
+    h+='<div class="sh'+(b.glow?' glow-ink':'')+'"><div class="brandrow"><div class="wordmark"><div class="wm">'+(b.logo?logoSvg(b,26,'#fff'):'<span class="glass">'+esc(b.wordmark||b.name)+'</span>')+'</div><div class="wmsub">'+esc((b.sub||'').toUpperCase())+'</div></div></div>';
     h+='<div class="htag"><h2>'+emph(b.headline||'')+'</h2>'+(hook?'<p class="hook">'+esc(hook)+'</p>':'')+'</div><div class="prep">Prepared for<b>'+esc(n||'Your Company')+'</b></div></div>';
     if(stats.length){h+='<div class="sdata"><div class="kk"><span class="no">'+sec()+'</span><h3>By the numbers</h3><span class="rule"></span></div><div class="sg" style="grid-template-columns:repeat('+stats.length+',1fr)">'+stats.map(function(s){return '<div class="st"><div class="num">'+esc(s.num)+'</div><div class="lab">'+esc(s.label)+'</div></div>';}).join('')+'</div></div>';}
     if(shown.length){h+='<div class="scap"><div class="kk"><span class="no">'+sec()+'</span><h3>What we’ll bring</h3><span class="rule"></span></div><div class="cg'+(shown.length<svc.length?' personalized':'')+'" style="--service-count:'+Math.min(3,shown.length)+'">'+shown.map(function(x){var i=svc.indexOf(x);return '<div class="cc'+(x.key===els.focus.value?' hot':'')+'"><div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[i%ICONS.length]+'</svg></div><div><h4>'+esc(x.name)+'</h4><p>'+esc(x.desc)+'</p></div></div>';}).join('')+'</div></div>';}
     h+='<div class="sintel"><div class="iw"><div class="ih"><span class="no">'+sec()+'</span><h3>Why '+esc(b.name)+' for '+esc(n||'you')+'</h3></div><div class="bl">'+bullets.map(function(t){return '<div class="b">'+chk()+'<span>'+esc(t)+'</span></div>';}).join('')+'</div></div></div>';
     h+='<div class="shum"><div class="ld"><div class="kk"><span class="no">'+sec()+'</span><h3>Who we are</h3><span class="rule"></span></div><p class="sheetabout">'+esc(b.about||'')+'</p>'+(values.length?'<div class="pr">'+values.map(function(v){return '<span class="pill">'+esc(v)+'</span>';}).join('')+'</div>':'')+(b.proof?'<div class="proofline"><b>Proof</b> · '+esc(b.proof)+'</div>':'')+'</div>';
     h+='<div class="rcwrap" style="align-self:center"><div class="rcphoto">'+avatar()+'</div><div class="rcmeta"><div class="rlbl">Your '+esc(b.name)+' contact</div><h3>'+esc(contactName)+'</h3><div class="rtitle">'+esc(contactTitle)+'</div><div class="rccontact">'+(phone?'<div><div class="ci2">Direct</div><div class="cv2">'+esc(phone)+'</div></div>':'')+(email?'<div><div class="ci2">Email</div><div class="cv2">'+esc(email)+'</div></div>':'')+'</div></div></div></div>';
-    h+='<div class="sf"><div class="cta"><b>'+esc(cta)+'</b>'+(b.ctaSub?'<p>'+esc(b.ctaSub.replace('{client}',n||'you'))+'</p>':'')+'</div><div class="ct">'+(b.web?'<div><div class="l">Web</div><div class="v">'+esc(b.web)+'</div></div>':'')+(email?'<div><div class="l">Email</div><div class="v">'+esc(email)+'</div></div>':'')+'</div></div>';
+    h+='<div class="sf'+(b.glow?' glow-ink':'')+'"><div class="cta"><b>'+esc(cta)+'</b>'+(b.ctaSub?'<p>'+esc(b.ctaSub.replace('{client}',n||'you'))+'</p>':'')+'</div><div class="ct">'+(b.web?'<div><div class="l">Web</div><div class="v">'+esc(b.web)+'</div></div>':'')+(email?'<div><div class="l">Email</div><div class="v">'+esc(email)+'</div></div>':'')+'</div></div>';
     o.sheet.innerHTML=h;
     save();
   }
@@ -684,7 +687,7 @@
     var approved=library.filter(function(x){return x.status==='Approved';}).length;
     d('homeKpis').innerHTML=[['Brands',brands.length,''],['Assets created',library.length,''],['Approved',approved,''],['Builds left',remainingCredits(),' of '+((usage.included||5)+(usage.bonus||0))]].map(function(k){return '<div class="kpi"><div class="kl">'+k[0]+'</div><div class="kv">'+k[1]+'<small>'+k[2]+'</small></div></div>';}).join('');
     d('homeBrands').innerHTML=brands.map(function(b){var mine=library.filter(function(x){return x.brandId===b.id;});var c={sheet:0,social:0,email:0};mine.forEach(function(x){c[typeKey(x.type)]++;});var last=mine.reduce(function(m,x){return !m||x.updatedAt>m?x.updatedAt:m;},null);
-      return '<article class="bcard"><div class="bhead" style="background:'+b.colors.brandPrimary+';color:'+(b.colors.brandPrimary.toLowerCase()==='#ffffff'?'#000':'#fff')+'">'+(b.logo?'<div class="bwm">'+logoSvg(b,30,'#fff')+'</div>':'<div class="bwm">'+esc(b.wordmark||b.name)+'<span style="color:'+b.colors.brandAccent+'">▪</span></div>')+'<div class="btag">'+esc(b.sub||'')+'</div></div>'+
+      return '<article class="bcard"><div class="bhead" style="background:'+(b.glow?'radial-gradient(60% 80% at 88% 6%,#0E7490 0%,rgba(14,116,144,0) 100%),radial-gradient(65% 90% at 6% 100%,#0F766E 0%,rgba(15,118,110,0) 100%),#080B0F':b.colors.brandPrimary)+';color:'+(b.colors.brandPrimary.toLowerCase()==='#ffffff'?'#000':'#fff')+'">'+(b.logo?'<div class="bwm">'+logoSvg(b,30,'#fff')+'</div>':'<div class="bwm">'+esc(b.wordmark||b.name)+'<span style="color:'+b.colors.brandAccent+'">▪</span></div>')+'<div class="btag">'+esc(b.sub||'')+'</div></div>'+
       '<div class="bstats"><div><b>'+c.sheet+'</b><span>One-sheeters</span></div><div><b>'+c.social+'</b><span>Posts</span></div><div><b>'+c.email+'</b><span>Emails</span></div></div>'+
       '<div class="bfoot"><small>'+(last?'Last asset '+new Date(last).toLocaleDateString():parseServices(b).length+' services ready')+'</small><button class="mini" type="button" data-editbrand="'+b.id+'">Brand</button><button class="mini primary" type="button" data-createbrand="'+b.id+'">Create →</button></div></article>';}).join('');
     var recent=library.slice().sort(function(a,c){return a.updatedAt<c.updatedAt?1:-1;}).slice(0,6);

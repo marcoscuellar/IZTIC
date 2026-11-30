@@ -3,6 +3,19 @@
 // Runs on Vercel AI Gateway. Auth: AI_GATEWAY_API_KEY env var, or the project's Vercel OIDC token.
 
 const MODEL = process.env.IZTIC_MODEL || 'anthropic/claude-sonnet-5.5';
+// Free-tier teams can't use every model: on a 403 we step down this list.
+const FALLBACKS = [MODEL, 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-4.5', 'openai/gpt-5-mini', 'google/gemini-2.5-flash'];
+
+async function callGateway(token, payload, signal) {
+  let last;
+  for (const model of FALLBACKS) {
+    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ ...payload, model }) });
+    if (r.ok) return { r, model };
+    last = { r, model, detail: (await r.text()).slice(0, 300) };
+    if (r.status !== 403 && r.status !== 404) break;
+  }
+  return last;
+}
 const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 
 function systemPrompt(b) {
@@ -41,9 +54,8 @@ module.exports = async (req, res) => {
   if (req.method === 'GET' && req.query && req.query.ping) {
     // Health check: a 1-token call that proves the gateway connection works.
     if (!token) return res.status(503).json({ ok: false, auth: 'none' });
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ model: MODEL, max_tokens: 1, messages: [{ role: 'user', content: 'Hi' }] }) });
-    const detail = r.ok ? '' : (await r.text()).slice(0, 300);
-    return res.status(r.ok ? 200 : 502).json({ ok: r.ok, status: r.status, auth: process.env.AI_GATEWAY_API_KEY ? 'key' : 'oidc', model: MODEL, detail });
+    const out = await callGateway(token, { max_tokens: 1, messages: [{ role: 'user', content: 'Hi' }] });
+    return res.status(out.r.ok ? 200 : 502).json({ ok: out.r.ok, status: out.r.status, auth: process.env.AI_GATEWAY_API_KEY ? 'key' : 'oidc', model: out.model, detail: out.detail || '' });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const origin = req.headers.origin || '';
@@ -68,19 +80,16 @@ ${clip(body.intel, 4000)}`;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-      method: 'POST', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ model: MODEL, max_tokens: 1800, temperature: 0.5, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }),
-    });
+    const out = await callGateway(token, { max_tokens: 1800, temperature: 0.5, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }, controller.signal);
+    const r = out.r;
     clearTimeout(timer);
-    if (!r.ok) { const t = await r.text(); console.error('gateway', r.status, t.slice(0, 500)); return res.status(502).json({ error: 'AI gateway error ' + r.status }); }
+    if (!r.ok) { console.error('gateway', r.status, out.detail); return res.status(502).json({ error: 'AI gateway error ' + r.status }); }
     const data = await r.json();
     const text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
     const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
     const names = new Set(brand.services.map((s) => s.name));
     json.services = (json.services || []).filter((n) => names.has(n)).slice(0, 3);
-    json.model = MODEL;
+    json.model = out.model;
     return res.status(200).json(json);
   } catch (e) {
     console.error('generate failed', e && e.message);

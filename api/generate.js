@@ -7,6 +7,7 @@ const MODEL = process.env.IZTIC_MODEL || 'anthropic/claude-sonnet-5.5';
 // and remember the one that worked while the function stays warm.
 const FALLBACKS = [MODEL, 'google/gemini-2.5-flash', 'openai/gpt-4.1-mini', 'openai/gpt-5-mini', 'anthropic/claude-haiku-4.5'];
 let working = null;
+const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 
 async function callGateway(token, payload, signal) {
   const order = working ? [working].concat(FALLBACKS.filter((m) => m !== working)) : FALLBACKS;

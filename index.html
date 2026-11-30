@@ -464,7 +464,7 @@
 <script>
 (function(){
   function d(id){return document.getElementById(id);}
-  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v3";
+  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v4";
 
   /* ---------- Brand Manager: default brands (editable in the Brands tab) ---------- */
   var DEFAULT_BRANDS=[
@@ -480,6 +480,7 @@
      cta:'Let’s scope the team behind {client}’s next initiative.',ctaSub:'Share the outcome you need. We’ll bring the SOW-ready experts.',
      phone:'',email:'',web:'high5hire.com/contact'},
     {id:'ollin',name:'OLLIN',wordmark:'OLLIN',sub:'Earn the conversation.',website:'https://ollinos.com',
+     logo:{viewBox:'48 50 520 170',svg:'<rect x="56" y="96" width="36" height="76" rx="13" fill="#FFE14D"/><rect x="102" y="56" width="36" height="92" rx="13" fill="#FFE14D"/><rect x="152" y="76" width="32" height="32" rx="11" fill="#FFE14D"/><rect x="148" y="118" width="36" height="98" rx="13" fill="#FFE14D"/><path d="M239.96 139.64Q239.96 127.28 245.78 117.44Q251.6 107.60 261.5 102.08Q271.4 96.56 283.28 96.56Q295.15 96.56 305.05 102.08Q314.96 107.60 320.65 117.44Q326.36 127.28 326.36 139.64Q326.36 152.0 320.6 161.9Q314.84 171.8 305.0 177.32Q295.15 182.84 283.28 182.84Q271.4 182.84 261.5 177.32Q251.6 171.8 245.78 161.9Q239.96 152.0 239.96 139.64ZM305.48 139.64Q305.48 128.48 299.42 121.82Q293.36 115.16 283.28 115.16Q273.08 115.16 267.02 121.76Q260.96 128.36 260.96 139.64Q260.96 150.8 267.02 157.46Q273.08 164.12 283.28 164.12Q293.36 164.12 299.42 157.4Q305.48 150.68 305.48 139.64Z M355.87 166.16H382.75V182.0H335.35V97.76H355.87Z M410.71 166.16H437.59V182.0H390.19V97.76H410.71Z M465.55 97.76V182.0H445.03V97.76Z M553.39 182.0H532.87L498.55 130.04V182.0H478.03V97.76H498.55L532.87 149.96V97.76H553.39Z" fill="currentColor"/>'},
      colors:{brandPrimary:'#000000',brandAccent:'#FFE14D',brandBg:'#FFFFFF',brandText:'#000000',accentInk:'#000000'},
      headline:'We find the signal. You build the relationship*.*',
      about:'OLLIN finds the one thing worth acting on, verifies it, and puts it in front of a person who decides. OLLIN OS finds it. OLLIN GO runs it.',
@@ -489,16 +490,17 @@
      voice:'A sharp senior rep. Short declaratives, sure, and honest about what is not known. Name the business moment, not the feature. Keep the person in charge. No hype, no exclamation marks, no emoji. Closes with: Let’s talk.',
      cta:'Let’s talk.',ctaSub:'Let’s show you the signals it will find for {client}.',
      phone:'',email:'',web:'ollinos.com'},
-    {id:'cuepa',name:'CUEPA',wordmark:'CUEPA.',sub:'Making room for what matters.',website:'https://makingcuepa.com',
-     colors:{brandPrimary:'#080B0F',brandAccent:'#2DD4BF',brandBg:'#F1EFE9',brandText:'#080B0F',accentInk:'#0F766E'},
-     headline:'MAKING ROOM FOR *what matters*.',
-     about:'CUEPA is human-centered workflow intelligence. We manage the work around you, so you can make room for those around you. The system supports. The human decides.',
+    {id:'cuepa',name:'CUEPA',wordmark:'CUEPA',sub:'Making room for more.',website:'https://makingcuepa.com',
+     logo:{viewBox:'0 -2235 11109 2980',svg:'<g transform="translate(-305.1,-2540.0) scale(17.95)"><path d="M155.2 146.3 A72 72 0 1 1 155.2 53.7 A17 17 0 0 1 129.1 75.6 A38 38 0 1 0 129.1 124.4" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g><rect x="3385" y="-1937" width="80" height="2384" fill="currentColor" opacity=".35"/><path transform="translate(4104.5,0)" d="M788 20C1225 20 1446 -290 1466 -544H1056C1036 -417 946 -332 798 -332C600 -332 486 -471 486 -744C486 -1004 597 -1158 800 -1158C950 -1158 1038 -1073 1054 -946H1464C1427 -1306 1159 -1510 788 -1510C387 -1510 70 -1242 70 -744C70 -249 379 20 788 20ZM2269 18C2652 18 2913 -195 2913 -536V-1490H2509V-570C2509 -431 2409 -332 2269 -332C2131 -332 2031 -431 2031 -570V-1490H1627V-536C1627 -195 1884 18 2269 18ZM3105 0H4175V-326H3509V-594H4123V-912H3509V-1164H4179V-1490H3105ZM4360 0H4764V-442H4988C5328 -442 5556 -642 5556 -962C5556 -1280 5334 -1490 5002 -1490H4360ZM4764 -756V-1166H4906C5049 -1166 5134 -1091 5134 -962C5134 -836 5049 -756 4906 -756ZM5468 0H5920L6002 -286H6460L6546 0H7004L6503 -1490H5951ZM6088 -588C6140 -770 6182 -964 6223 -1159C6268 -964 6316 -770 6370 -588Z" fill="currentColor"/>'},
+     colors:{brandPrimary:'#080B0F',brandAccent:'#2DD4BF',brandBg:'#FFFFFF',brandText:'#080B0F',accentInk:'#0F766E'},
+     headline:'AI takes the busywork. You keep the decisions*.*',
+     about:'CUEPA is human-centered workflow intelligence. AI takes the busywork. You keep the decisions. Human in the middle, always.',
      values:'Protect|Challenge|Verify',
-     proof:'Every number names its source or its baseline.',stats:'',
-     services:'Find · Room Map|We map where the time goes and what can safely leave your plate.|workflow, process, audit, map, time, bottleneck, manual, admin, busywork, overwhelmed, capacity\nFlow · Working System|Automations, dashboards, and assistants that run the work around you. Nothing is built until you approve it.|automation, automate, ai, agent, assistant, chatbot, dashboard, integration, scheduling, booking, enablement, inbox, email\nProve · Room Report|We measure against your baseline and show what changed. We don’t say it worked. We show you.|report, measure, roi, metrics, proof, baseline, results, kpi, savings\nGrow · Next Opportunity|The next room to make, delivered as a draft for your approval.|growth, grow, scale, expand, next, opportunity, website, marketing, clients\nAI Sessions|Hands-on sessions that start with one real task.|training, session, sessions, learn, learning, onboarding, adoption, workshop, team, ai enablement, upskill',
-     voice:'Short, plain sentences. Lead with the human outcome, then the system. Speak to the reader as you; CUEPA is we. Keep the human in charge of any automation: the system supports, the human decides. Show proof instead of promising. No exclamation marks, no emoji.',
-     cta:'Let’s make room for {client}.',ctaSub:'Nothing is built until you approve it.',
-     phone:'',email:'',web:'makingcuepa.com'}
+     proof:'By ELIPAN GROUP.',stats:'',
+     services:'Find · Room Map|We map where the time goes and what can safely leave your plate.|workflow, process, audit, map, time, bottleneck, manual, admin, busywork, overwhelmed, capacity\nFlow · Working System|Automations, dashboards, and assistants that take the busywork. Nothing is built until you approve it.|automation, automate, ai, agent, assistant, chatbot, dashboard, integration, scheduling, booking, enablement, inbox, email\nProve · Room Report|We measure against your baseline and show what changed. Every number names its source.|report, measure, roi, metrics, proof, baseline, results, kpi, savings\nGrow · Next Opportunity|The next room to make, delivered as a draft for your approval.|growth, grow, scale, expand, next, opportunity, website, marketing, clients, location, hire\nRoom Conversation|A 20-minute conversation to find where you want to make room.|training, session, sessions, learn, onboarding, adoption, workshop, team, conversation, start, ai enablement',
+     voice:'Sounds like Marcos talking: plain and short, not copywriter polish. Lead with the human outcome, then the system. Business moments only: the next hire, the next location, one more client. One idea per post. Human in the middle: AI takes the busywork, the person keeps the decisions. Speak to the reader as you; CUEPA is we. No hype words; any number names its source. Client stories stay anonymous. Statements end with a period. No exclamation marks, no emoji. Close social posts with: What are you making room for?',
+     cta:'What are you making room for?',ctaSub:'Book a 20-minute Room Conversation.',
+     phone:'',email:'marcoscuellar@elipangroup.com',web:'makingcuepa.com'}
   ];
   var brands=loadJSON(BRANDS_KEY,null)||JSON.parse(JSON.stringify(DEFAULT_BRANDS));
   function saveBrands(){try{localStorage.setItem(BRANDS_KEY,JSON.stringify(brands));}catch(e){}}
@@ -591,7 +593,7 @@
     var cta=(b.cta||'Let’s talk.').replace('{client}',n||'your team').replace(/\{client\}’s/,'');
     var no=0;function sec(){no++;return (no<10?'0':'')+no;}
     var h='';
-    h+='<div class="sh"><div class="brandrow"><div class="wordmark"><div class="wm"><span class="glass">'+esc(b.wordmark||b.name)+'</span></div><div class="wmsub">'+esc((b.sub||'').toUpperCase())+'</div></div></div>';
+    h+='<div class="sh"><div class="brandrow"><div class="wordmark"><div class="wm">'+(b.logo?logoSvg(b,26,'#fff'):'<span class="glass">'+esc(b.wordmark||b.name)+'</span>')+'</div><div class="wmsub">'+esc((b.sub||'').toUpperCase())+'</div></div></div>';
     h+='<div class="htag"><h2>'+emph(b.headline||'')+'</h2>'+(hook?'<p class="hook">'+esc(hook)+'</p>':'')+'</div><div class="prep">Prepared for<b>'+esc(n||'Your Company')+'</b></div></div>';
     if(stats.length){h+='<div class="sdata"><div class="kk"><span class="no">'+sec()+'</span><h3>By the numbers</h3><span class="rule"></span></div><div class="sg" style="grid-template-columns:repeat('+stats.length+',1fr)">'+stats.map(function(s){return '<div class="st"><div class="num">'+esc(s.num)+'</div><div class="lab">'+esc(s.label)+'</div></div>';}).join('')+'</div></div>';}
     if(shown.length){h+='<div class="scap"><div class="kk"><span class="no">'+sec()+'</span><h3>What we’ll bring</h3><span class="rule"></span></div><div class="cg'+(shown.length<svc.length?' personalized':'')+'" style="--service-count:'+Math.min(3,shown.length)+'">'+shown.map(function(x){var i=svc.indexOf(x);return '<div class="cc'+(x.key===els.focus.value?' hot':'')+'"><div class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[i%ICONS.length]+'</svg></div><div><h4>'+esc(x.name)+'</h4><p>'+esc(x.desc)+'</p></div></div>';}).join('')+'</div></div>';}
@@ -602,6 +604,7 @@
     o.sheet.innerHTML=h;
     save();
   }
+  function logoSvg(b,h,color){return b.logo?'<svg viewBox="'+b.logo.viewBox+'" style="height:'+h+'px;width:auto;display:block;color:'+color+'" role="img" aria-label="'+esc(b.name)+'">'+b.logo.svg+'</svg>':'';}
   function chk(){return '<span class="c"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>';}
   function renderPhoto(){o.thumb.innerHTML=photoData?'<img src="'+photoData+'" alt="">':'<span>No photo</span>';render();}
   function updateCanvasState(){var created=!!(lastDecision&&lastDecision.show&&lastDecision.show.length);o.sheet.classList.toggle('is-empty',!created);d('emptyCanvas').classList.toggle('has-output',created);d('printBtn').disabled=!created;d('saveDraftBtn').disabled=!created;d('pack').classList.toggle('show',created&&!!(els.emailBody.value||els.socialBody.value));}
@@ -680,7 +683,7 @@
     var approved=library.filter(function(x){return x.status==='Approved';}).length;
     d('homeKpis').innerHTML=[['Brands',brands.length,''],['Assets created',library.length,''],['Approved',approved,''],['Builds left',remainingCredits(),' of '+((usage.included||5)+(usage.bonus||0))]].map(function(k){return '<div class="kpi"><div class="kl">'+k[0]+'</div><div class="kv">'+k[1]+'<small>'+k[2]+'</small></div></div>';}).join('');
     d('homeBrands').innerHTML=brands.map(function(b){var mine=library.filter(function(x){return x.brandId===b.id;});var c={sheet:0,social:0,email:0};mine.forEach(function(x){c[typeKey(x.type)]++;});var last=mine.reduce(function(m,x){return !m||x.updatedAt>m?x.updatedAt:m;},null);
-      return '<article class="bcard"><div class="bhead" style="background:'+b.colors.brandPrimary+';color:'+(b.colors.brandPrimary.toLowerCase()==='#ffffff'?'#000':'#fff')+'"><div class="bwm">'+esc(b.wordmark||b.name)+'<span style="color:'+b.colors.brandAccent+'">▪</span></div><div class="btag">'+esc(b.sub||'')+'</div></div>'+
+      return '<article class="bcard"><div class="bhead" style="background:'+b.colors.brandPrimary+';color:'+(b.colors.brandPrimary.toLowerCase()==='#ffffff'?'#000':'#fff')+'">'+(b.logo?'<div class="bwm">'+logoSvg(b,30,'#fff')+'</div>':'<div class="bwm">'+esc(b.wordmark||b.name)+'<span style="color:'+b.colors.brandAccent+'">▪</span></div>')+'<div class="btag">'+esc(b.sub||'')+'</div></div>'+
       '<div class="bstats"><div><b>'+c.sheet+'</b><span>One-sheeters</span></div><div><b>'+c.social+'</b><span>Posts</span></div><div><b>'+c.email+'</b><span>Emails</span></div></div>'+
       '<div class="bfoot"><small>'+(last?'Last asset '+new Date(last).toLocaleDateString():parseServices(b).length+' services ready')+'</small><button class="mini" type="button" data-editbrand="'+b.id+'">Brand</button><button class="mini primary" type="button" data-createbrand="'+b.id+'">Create →</button></div></article>';}).join('');
     var recent=library.slice().sort(function(a,c){return a.updatedAt<c.updatedAt?1:-1;}).slice(0,6);

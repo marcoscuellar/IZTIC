@@ -42,7 +42,8 @@ module.exports = async (req, res) => {
     // Health check: a 1-token call that proves the gateway connection works.
     if (!token) return res.status(503).json({ ok: false, auth: 'none' });
     const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ model: MODEL, max_tokens: 1, messages: [{ role: 'user', content: 'Hi' }] }) });
-    return res.status(r.ok ? 200 : 502).json({ ok: r.ok, status: r.status, auth: process.env.AI_GATEWAY_API_KEY ? 'key' : 'oidc', model: MODEL });
+    const detail = r.ok ? '' : (await r.text()).slice(0, 300);
+    return res.status(r.ok ? 200 : 502).json({ ok: r.ok, status: r.status, auth: process.env.AI_GATEWAY_API_KEY ? 'key' : 'oidc', model: MODEL, detail });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const origin = req.headers.origin || '';

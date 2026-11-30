@@ -3,20 +3,23 @@
 // Runs on Vercel AI Gateway. Auth: AI_GATEWAY_API_KEY env var, or the project's Vercel OIDC token.
 
 const MODEL = process.env.IZTIC_MODEL || 'anthropic/claude-sonnet-5.5';
-// Free-tier teams can't use every model: on a 403 we step down this list.
-const FALLBACKS = [MODEL, 'anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-4.5', 'openai/gpt-5-mini', 'google/gemini-2.5-flash'];
+// Free-tier teams can't use every model: on a 403/404 we step down this list, fastest first,
+// and remember the one that worked while the function stays warm.
+const FALLBACKS = [MODEL, 'google/gemini-2.5-flash', 'openai/gpt-4.1-mini', 'openai/gpt-5-mini', 'anthropic/claude-haiku-4.5'];
+let working = null;
 
 async function callGateway(token, payload, signal) {
+  const order = working ? [working].concat(FALLBACKS.filter((m) => m !== working)) : FALLBACKS;
   let last;
-  for (const model of FALLBACKS) {
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ ...payload, model }) });
-    if (r.ok) return { r, model };
+  for (const model of order) {
+    const extra = model.startsWith('openai/gpt-5') ? { reasoning_effort: 'minimal' } : {};
+    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ ...payload, ...extra, model }) });
+    if (r.ok) { working = model; return { r, model }; }
     last = { r, model, detail: (await r.text()).slice(0, 300) };
-    if (r.status !== 403 && r.status !== 404) break;
+    if (r.status !== 403 && r.status !== 404 && r.status !== 400) break;
   }
   return last;
 }
-const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
 
 function systemPrompt(b) {
   const services = (b.services || []).map((s) => `- ${s.name}: ${s.desc}`).join('\n');
@@ -83,8 +86,8 @@ ${clip(body.intel, 4000)}`;
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
-    const out = await callGateway(token, { max_tokens: 6000, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }, controller.signal);
+    const timer = setTimeout(() => controller.abort(), 55000);
+    const out = await callGateway(token, { max_tokens: 2500, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }, controller.signal);
     const r = out.r;
     clearTimeout(timer);
     if (!r.ok) { console.error('gateway', r.status, out.detail); return res.status(502).json({ error: 'AI gateway error ' + r.status }); }

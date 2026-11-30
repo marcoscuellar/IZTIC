@@ -22,7 +22,10 @@ function pickColors(text) {
   all.forEach((c) => { if (!IGNORE.has(c)) count[c] = (count[c] || 0) + 1; });
   const ranked = Object.keys(count).sort((a, b) => count[b] - count[a]);
   if (!theme && !ranked.length) return null;
-  const primary = theme ? expand(theme) : ranked[0];
+  const lightness = (h) => (parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16)) / 765;
+  const usable = (h) => h && lightness(h) < 0.85;
+  const themeHex = theme ? expand(theme) : null;
+  const primary = usable(themeHex) ? themeHex : (ranked.find(usable) || '#181A1E');
   // Accent = most-used colorful shade that isn't the primary.
   const accent = ranked.find((c) => c !== primary && saturation(c) > 0.35) || ranked.find((c) => c !== primary) || '#FF7A59';
   return { brandPrimary: primary, brandAccent: accent, brandBg: '#F7F7F3', brandText: '#181A1E' };

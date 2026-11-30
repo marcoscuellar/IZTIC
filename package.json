@@ -1,8 +1,8 @@
 {
-  "name": "iztic",
+  "name": "pillas",
   "version": "1.0.0",
   "private": true,
-  "description": "IZTIC — Raw Intel. Pristine Content. Operated by OLLIN OS.",
+  "description": "PILLAS — brand asset studio. Operated by OLLIN OS.",
   "scripts": {
     "start": "npx serve ."
   }

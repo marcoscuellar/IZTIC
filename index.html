@@ -65,6 +65,7 @@
   .brandcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}.bcard{border:1px solid #34373d;background:#202328;display:flex;flex-direction:column;overflow:hidden}.bcard .bhead{padding:20px 18px 16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.bcard .bwm{font-size:24px;font-weight:900;letter-spacing:1.5px}.bcard .btag{font-size:10px;opacity:.75;line-height:1.4}.bcard .bstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #34373d}.bcard .bstats div{padding:12px 10px;text-align:center}.bcard .bstats div+div{border-left:1px solid #34373d}.bcard .bstats b{display:block;font-size:20px;font-weight:900}.bcard .bstats span{font-size:7.5px;letter-spacing:1px;text-transform:uppercase;color:#8f949d}.bcard .bfoot{display:flex;gap:6px;padding:12px 14px;border-top:1px solid #34373d;align-items:center}.bcard .bfoot small{margin-right:auto;font-size:9px;color:#8f949d}
   .recent{display:grid;gap:6px}.ritem{display:grid;grid-template-columns:10px 1fr auto auto;gap:14px;align-items:center;border:1px solid #34373d;background:#202328;padding:13px 16px;cursor:pointer;color:#f7f7f3;text-align:left;font:inherit;width:100%}.ritem:hover{border-color:#FF7A59}.ritem i{width:10px;height:10px;border-radius:50%;display:block}.ritem b{font-size:12px;display:block}.ritem small{font-size:9px;color:#8f949d}.ritem .rs{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#FF7A59}.ritem .rd{font-size:9px;color:#8f949d}
   @media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.brandcards{grid-template-columns:1fr}.homeh1{font-size:40px}.ritem{grid-template-columns:10px 1fr auto}.ritem .rd{display:none}}
+  .pack{display:none;border:1px solid #454950;border-left:3px solid #FF7A59;background:#181A1E;padding:13px;margin-bottom:16px}.pack.show{display:block}.packhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.packhead b{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#FF7A59}.packhead span{font-size:8px;letter-spacing:.8px;text-transform:uppercase;color:#8f949d;text-align:right}.packbtns{margin-top:0}.packbtns .mini{min-width:0}.analyze[disabled]{opacity:.6;cursor:wait}
   .brandlayout{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}.brandlist{display:grid;gap:8px}.brandtile{display:flex;gap:12px;align-items:center;border:1px solid #34373d;background:#202328;padding:14px;cursor:pointer;color:#f7f7f3;text-align:left;font:inherit;width:100%}.brandtile.active{border-color:#FF7A59}.brandtile .dots{display:flex;gap:3px}.brandtile .dots i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid #454950}.brandtile b{display:block;font-size:14px}.brandtile small{color:#8f949d;font-size:10px}.brandeditor .fld textarea{min-height:150px;font-size:11px}.brandeditor .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.brandeditor .help{font-size:9px;color:#8f949d;margin:-6px 0 12px;line-height:1.5}.brandeditor h2{margin-top:0}
   .sheetabout{font-size:9.5px;color:var(--slate);line-height:1.5;margin:0 0 9px}.proofline{font-size:8.5px;color:var(--slate);margin-top:10px}.proofline b{color:var(--navy)}
   @media (max-width:860px){.brandlayout{grid-template-columns:1fr}.brandeditor .row2{grid-template-columns:1fr}}
@@ -297,9 +298,9 @@
         <div class="stepbody">
           <div class="modebar"><button class="modebtn active" type="button" data-mode="standalone">Standalone intel</button><button class="modebtn" type="button" data-mode="engine5">Engine 5 payload</button></div>
           <div class="tip"><b>Evidence first</b><p>Paste verified signals or an Engine 5 summary. Weak matches are suppressed.</p></div>
-          <div class="fld"><label for="client">Client / prospect name</label><input id="client" type="text" placeholder="Who is this for?" /></div>
-          <div class="fld"><label for="intel">Verified account intelligence</label><textarea id="intel" style="min-height:118px" placeholder="Hiring activity, expansion news, meeting notes, buyer pressure..."></textarea></div>
-          <button class="analyze" id="analyzeBtn" type="button">Analyze + create first draft</button><div class="ai-tag">A build is used only when a supported first draft is created.</div>
+          <div class="fld"><label for="client">Client company</label><input id="client" type="text" placeholder="e.g. High5" /></div><div class="fld"><label for="contact">Who you met</label><input id="contact" type="text" placeholder="e.g. Jordan Lee, Director of Technology" /></div>
+          <div class="fld"><label for="intel">What they said (meeting notes)</label><textarea id="intel" style="min-height:118px" placeholder="e.g. They are creating a Center of Excellence for AI enablement and need a team to stand it up by Q2..."></textarea></div>
+          <button class="analyze" id="analyzeBtn" type="button">Write the content pack →</button><div class="ai-tag">Writes the one-sheeter, follow-up email, and LinkedIn post. A build is used only when a supported draft is created.</div>
         </div>
       </details>
 
@@ -316,9 +317,16 @@
       </details>
 
       <details class="step" id="messageStep">
-        <summary><span class="stepno">03</span><span class="steptitle">Message + relevance</span><span class="stepmeta">After analysis</span></summary>
+        <summary><span class="stepno">03</span><span class="steptitle">Review + approve</span><span class="stepmeta">After drafting</span></summary>
         <div class="stepbody">
           <div class="decision" id="decision"><h2>IZTIC recommendation · OLLIN verified</h2><div class="decisiongrid"><div class="drow"><b>Pressure</b><span id="d-pressure"></span></div><div class="drow"><b>Show</b><span id="d-show"></span></div><div class="drow"><b>Suppress</b><span id="d-hide"></span></div><div class="drow"><b>Why</b><span id="d-why"></span></div></div><div class="confidence"><span class="dot"></span><span id="d-confidence"></span></div></div>
+          <div class="pack" id="pack"><div class="packhead"><b>Content pack</b><span id="packStatus"></span></div>
+          <div class="fld"><label for="emailSubject">Follow-up email · subject</label><input id="emailSubject" type="text"></div>
+          <div class="fld"><label for="emailBody">Follow-up email</label><textarea id="emailBody" style="min-height:230px"></textarea></div>
+          <div class="captureactions packbtns"><button class="mini primary" id="approveEmail" type="button">Approve + save email</button><button class="mini" id="copyEmail" type="button">Copy</button><button class="mini" id="mailEmail" type="button">Open in email</button></div>
+          <div class="fld" style="margin-top:16px"><label for="socialBody">LinkedIn post</label><textarea id="socialBody" style="min-height:170px"></textarea></div>
+          <div class="captureactions packbtns"><button class="mini primary" id="approveSocial" type="button">Approve + save post</button><button class="mini" id="copySocial" type="button">Copy</button></div>
+          <div class="fld" style="margin-top:18px"><label>One-sheeter copy</label></div></div>
           <div class="fld"><label for="hook">Opening message</label><textarea id="hook"></textarea></div><div class="ai-tag">Editable — human approval required.</div>
           <div class="fld"><label for="focus">Service to spotlight</label><select id="focus"></select></div>
           <div class="fld"><label for="visible">Services shown</label><select id="visible" multiple size="6"></select></div>
@@ -383,7 +391,7 @@
 <script>
 (function(){
   function d(id){return document.getElementById(id);}
-  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v2";
+  var KEY="iztic_workspace_v2", LIBRARY_KEY="iztic_library_v1", USAGE_KEY="iztic_usage_v1", CAPTURE_KEY="iztic_captures_v1", BRANDS_KEY="iztic_brands_v3";
 
   /* ---------- Brand Manager: default brands (editable in the Brands tab) ---------- */
   var DEFAULT_BRANDS=[
@@ -395,6 +403,7 @@
      proof:'Trusted by teams at Mastercard, Visa, Kraft Heinz, and Coca-Cola.',
      stats:'75K+|Independent consultants\n190|Countries served\n1,600|Companies supported\n29|SOW skill domains',
      services:'AI, Data & Technology|AI strategy, enablement, and adoption teams scoped as a defined SOW.|ai, artificial intelligence, enablement, genai, llm, machine learning, data, automation, digital, copilot, agent\nSOW & Project Delivery|Outcome-based statements of work with PMO, implementation, and stakeholder alignment.|sow, statement of work, project, pmo, implementation, delivery, program, scope, milestone\nTransformation|Roadmaps, operating models, and change leadership from people who have done it.|transformation, operating model, roadmap, change, restructure, reorg, modernize\nInterim & Independent Experts|Senior independent consultants who step in fast for gaps or peaks.|interim, fractional, independent, consultant, contractor, gap, backfill, leave, freelance\nOperations & Performance|Process design, procurement, and finance transformation that shows up in the numbers.|operations, process, procurement, finance, cost, efficiency, margin, supply chain, erp, sap, workday',
+     voice:'Confident, professional, and supportive. Focus on practical outcomes and collaboration. Plain business English.',
      cta:'Let’s scope the team behind {client}’s next initiative.',ctaSub:'Share the outcome you need. We’ll bring the SOW-ready experts.',
      phone:'',email:'',web:'high5hire.com/contact'},
     {id:'ollin',name:'OLLIN',wordmark:'OLLIN',sub:'Earn the conversation.',website:'https://ollinos.com',
@@ -404,6 +413,7 @@
      values:'Sales intelligence|Human judgment|Nothing sends without your yes',
      proof:'By ELIPAN Group.',stats:'',
      services:'Signals|Hiring, funding, and leadership moves worth acting on, found before the market notices.|signal, signals, hiring, funding, expansion, growth, timing, new ceo, leadership, launch, opportunity, trigger\nClient mapping|Know who matters: the buyer who owns the pain, then up, across, and down.|mapping, buyer, stakeholder, decision maker, org chart, committee, who to call, contacts, account\nCampaigns|Outreach drafts grounded in verified facts. Nothing sends without your yes.|campaign, outreach, email, sequence, messaging, prospecting, pipeline, meetings, sales\nVerified intelligence|Every claim carries its source. What can’t be verified stays labeled.|verified, verify, research, intelligence, intel, accuracy, sources, data quality\nRedeploy|Find the next seat before a consultant rolls off.|redeploy, bench, rolling off, roll off, consultant, utilization, placement, resume',
+     voice:'A sharp senior rep. Short declaratives, sure, and honest about what is not known. Name the business moment, not the feature. Keep the person in charge. No hype, no exclamation marks, no emoji. Closes with: Let’s talk.',
      cta:'Let’s talk.',ctaSub:'Let’s show you the signals it will find for {client}.',
      phone:'',email:'',web:'ollinos.com'},
     {id:'cuepa',name:'CUEPA',wordmark:'CUEPA.',sub:'Making room for what matters.',website:'https://makingcuepa.com',
@@ -413,6 +423,7 @@
      values:'Protect|Challenge|Verify',
      proof:'Every number names its source or its baseline.',stats:'',
      services:'Find · Room Map|We map where the time goes and what can safely leave your plate.|workflow, process, audit, map, time, bottleneck, manual, admin, busywork, overwhelmed, capacity\nFlow · Working System|Automations, dashboards, and assistants that run the work around you. Nothing is built until you approve it.|automation, automate, ai, agent, assistant, chatbot, dashboard, integration, scheduling, booking, enablement, inbox, email\nProve · Room Report|We measure against your baseline and show what changed. We don’t say it worked. We show you.|report, measure, roi, metrics, proof, baseline, results, kpi, savings\nGrow · Next Opportunity|The next room to make, delivered as a draft for your approval.|growth, grow, scale, expand, next, opportunity, website, marketing, clients\nAI Sessions|Hands-on sessions that start with one real task.|training, session, sessions, learn, learning, onboarding, adoption, workshop, team, ai enablement, upskill',
+     voice:'Short, plain sentences. Lead with the human outcome, then the system. Speak to the reader as you; CUEPA is we. Keep the human in charge of any automation: the system supports, the human decides. Show proof instead of promising. No exclamation marks, no emoji.',
      cta:'Let’s make room for {client}.',ctaSub:'Nothing is built until you approve it.',
      phone:'',email:'',web:'makingcuepa.com'}
   ];
@@ -423,7 +434,7 @@
   function parseStats(b){return (b.stats||'').split('\n').map(function(line){var p=line.split('|');return p[0]&&p[0].trim()?{num:p[0].trim(),label:(p[1]||'').trim()}:null;}).filter(Boolean).slice(0,4);}
   function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 
-  var els={brandId:d('brandId'),website:d('website'),brandPrimary:d('brandPrimary'),brandAccent:d('brandAccent'),brandBg:d('brandBg'),brandText:d('brandText'),client:d('client'),intel:d('intel'),hook:d('hook'),focus:d('focus'),visible:d('visible'),b1:d('b1'),b2:d('b2'),b3:d('b3'),rname:d('rname'),rtitle:d('rtitle'),rphone:d('rphone'),remail:d('remail')};
+  var els={contact:d('contact'),emailSubject:d('emailSubject'),emailBody:d('emailBody'),socialBody:d('socialBody'),brandId:d('brandId'),website:d('website'),brandPrimary:d('brandPrimary'),brandAccent:d('brandAccent'),brandBg:d('brandBg'),brandText:d('brandText'),client:d('client'),intel:d('intel'),hook:d('hook'),focus:d('focus'),visible:d('visible'),b1:d('b1'),b2:d('b2'),b3:d('b3'),rname:d('rname'),rtitle:d('rtitle'),rphone:d('rphone'),remail:d('remail')};
   var o={sheet:d('sheet'),brandStatus:d('brandStatus'),thumb:d('photothumb')};
   var note=d('savednote');
   var photoData="";
@@ -448,7 +459,7 @@
   function renderUsage(){var r=remainingCredits();d('creditsTop').textContent=r;d('creditsLarge').innerHTML=r+'<small> of '+((usage.included||5)+(usage.bonus||0))+'</small>';}
 
   /* ---------- Library ---------- */
-  function snapshot(status){var b=currentBrand();return {id:currentProjectId||('iztic_'+Date.now()),title:((els.client.value||'Untitled account').trim()+' · '+b.name+' one-sheeter'),client:(els.client.value||'Untitled account').trim(),brandId:b.id,type:'Adaptive leave-behind',status:status||'Draft',updatedAt:new Date().toISOString(),intel:els.intel.value,decision:lastDecision,brand:{website:els.website.value,brandPrimary:els.brandPrimary.value,brandAccent:els.brandAccent.value,brandBg:els.brandBg.value,brandText:els.brandText.value},copy:{hook:els.hook.value,b1:els.b1.value,b2:els.b2.value,b3:els.b3.value,focus:els.focus.value,visible:getVisible()},sender:{name:els.rname.value,title:els.rtitle.value,phone:els.rphone.value,email:els.remail.value}};}
+  function snapshot(status){var b=currentBrand();return {id:currentProjectId||('iztic_'+Date.now()),title:((els.client.value||'Untitled account').trim()+' · '+b.name+' one-sheeter'),client:(els.client.value||'Untitled account').trim(),brandId:b.id,type:'Adaptive leave-behind',status:status||'Draft',updatedAt:new Date().toISOString(),intel:els.intel.value,decision:lastDecision,brand:{website:els.website.value,brandPrimary:els.brandPrimary.value,brandAccent:els.brandAccent.value,brandBg:els.brandBg.value,brandText:els.brandText.value},copy:{contact:els.contact.value,emailSubject:els.emailSubject.value,emailBody:els.emailBody.value,socialBody:els.socialBody.value,hook:els.hook.value,b1:els.b1.value,b2:els.b2.value,b3:els.b3.value,focus:els.focus.value,visible:getVisible()},sender:{name:els.rname.value,title:els.rtitle.value,phone:els.rphone.value,email:els.remail.value}};}
   function persistProject(status){if(!lastDecision||!lastDecision.show||!lastDecision.show.length){note.textContent='Create a supported draft before saving it.';return false;}var item=snapshot(status);currentProjectId=item.id;var at=library.findIndex(function(x){return x.id===item.id;});if(at>=0)library[at]=item;else library.unshift(item);localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));renderLibrary();renderHome();note.textContent=status==='Approved'?'Approved and saved to Library':'Draft saved to Library';save();return true;}
   function brandName(id){var b=brands.find(function(x){return x.id===id;});return b?b.name:'';}
   function renderLibrary(){var grid=d('libraryGrid');if(!library.length){grid.innerHTML='<div class="emptylib"><b>No content yet.</b>Your first supported draft will appear here, fully editable.</div>';return;}grid.innerHTML=library.map(function(item){var bn=brandName(item.brandId);return '<article class="libcard"><div class="libpreview"></div><div class="libmeta">'+esc(item.status)+' · '+esc(item.type)+(bn?' · '+esc(bn):'')+'</div><h3>'+esc(item.title)+'</h3><p>Updated '+new Date(item.updatedAt).toLocaleDateString()+'</p><div class="libactions"><button class="mini primary" data-open="'+item.id+'">Open</button><button class="mini" data-duplicate="'+item.id+'">Duplicate</button></div></article>';}).join('');}
@@ -520,47 +531,67 @@
   }
   function chk(){return '<span class="c"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>';}
   function renderPhoto(){o.thumb.innerHTML=photoData?'<img src="'+photoData+'" alt="">':'<span>No photo</span>';render();}
-  function updateCanvasState(){var created=!!(lastDecision&&lastDecision.show&&lastDecision.show.length);o.sheet.classList.toggle('is-empty',!created);d('emptyCanvas').classList.toggle('has-output',created);d('printBtn').disabled=!created;d('saveDraftBtn').disabled=!created;}
+  function updateCanvasState(){var created=!!(lastDecision&&lastDecision.show&&lastDecision.show.length);o.sheet.classList.toggle('is-empty',!created);d('emptyCanvas').classList.toggle('has-output',created);d('printBtn').disabled=!created;d('saveDraftBtn').disabled=!created;d('pack').classList.toggle('show',created&&!!(els.emailBody.value||els.socialBody.value));}
 
   /* ---------- Analyze: match the intel to the selected brand's services ---------- */
   function countHits(text,words){var hits=[];words.forEach(function(w){var re=new RegExp('(^|[^a-z])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)');if(re.test(text))hits.push(w);});return hits;}
-  function analyze(){
+  function analyzeKeywords(b,svc){var t=' '+((els.client.value||'')+' '+(els.intel.value||'')).toLowerCase()+' ';return svc.map(function(x,i){var hits=countHits(t,x.keywords);return {s:x,hits:hits,score:hits.length*3-i*0.01};}).filter(function(r){return r.hits.length;}).sort(function(a,c){return c.score-a.score;});}
+  function senderLine(){return [(els.rname.value||'').trim(),(els.rtitle.value||'').trim()].filter(Boolean).join(', ');}
+  async function requestAI(b,svc){var r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brand:{name:b.name,sub:b.sub,about:b.about,values:b.values,proof:b.proof,stats:b.stats,cta:b.cta,voice:b.voice,services:svc.map(function(x){return {name:x.name,desc:x.desc};})},client:els.client.value,contact:els.contact.value,intel:els.intel.value,sender:senderLine()})});if(!r.ok)throw new Error('ai '+r.status);return r.json();}
+  function templatePack(b,chosen){var n=(els.client.value||'your team').trim();var who=(els.contact.value||'').trim();var first=who?who.split(/[ ,]/)[0]:'there';var me=(els.rname.value||'').trim();
+    var lines=chosen.map(function(s){return '- '+s.name+': '+s.desc;}).join('\n');
+    return {subject:'Thank you, and next steps for '+n,body:'Hi '+first+',\n\nThank you for making time to meet. I appreciated hearing what '+n+' is working on.\n\nBased on what you shared, here is where '+b.name+' can help:\n'+lines+'\n\nA good next step would be a short working session to confirm scope and timing. Would next week work?\n\nBest,\n'+(me?me+'\n':'')+b.name,
+      social:'Every strong engagement starts with listening.\n\nThis week I sat down with a team working on '+chosen[0].name.toLowerCase()+'. The clearest takeaway: the plan matters, but the people and the first step matter more.\n\nThat is the work we do at '+b.name+'. '+(b.sub||'')};}
+  async function analyze(){
     var b=currentBrand(), svc=parseServices(b);
-    if(!(els.intel.value||'').trim()){note.textContent='Add verified intelligence before creating collateral.';document.querySelector('.step').open=true;return;}
+    if(!(els.intel.value||'').trim()){note.textContent='Add what the client said before drafting.';document.querySelector('.step').open=true;return;}
     if(!svc.length){note.textContent=b.name+' has no services yet. Add them in the Brands tab first.';return;}
-    var t=' '+((els.client.value||'')+' '+(els.intel.value||'')).toLowerCase()+' ';
-    var scored=svc.map(function(x,i){var hits=countHits(t,x.keywords);return {s:x,hits:hits,score:hits.length*3-i*0.01};}).filter(function(r){return r.hits.length;}).sort(function(a,c){return c.score-a.score;});
-    var chosen=scored.slice(0,3);
-    var n=(els.client.value||'Your team').trim();
-    var signals=[];chosen.forEach(function(r){r.hits.forEach(function(h){if(signals.length<3&&signals.indexOf(h)<0)signals.push(h);});});
-    var pressure=chosen.length?'Intel mentions '+signals.map(function(x){return '“'+x+'”';}).join(', '):'No strong need is supported by the current evidence';
-    if(chosen.length){
-      var lead=chosen[0].s;
-      els.hook.value=n+' is prioritizing '+lead.name+(chosen[1]?' and '+chosen[1].s.name:'')+'. Here is exactly how '+b.name+' would support it, and nothing that doesn’t apply.';
+    if(!currentProjectId&&remainingCredits()<=0){note.textContent='All included builds are used. Tap Reset to refill for a demo.';return;}
+    var btn=d('analyzeBtn');btn.disabled=true;btn.textContent='Writing the content pack…';note.textContent='Drafting in the '+b.name+' voice…';
+    var kw=analyzeKeywords(b,svc), ai=null;
+    try{ai=await requestAI(b,svc);}catch(e){ai=null;}
+    btn.disabled=false;btn.textContent='Write the content pack →';
+    var n=(els.client.value||'Your team').trim(), chosen=[], source='';
+    if(ai&&ai.services&&ai.services.length){
+      chosen=ai.services.map(function(name){return svc.find(function(x){return x.name===name;});}).filter(Boolean);source='ai';
+      els.hook.value=ai.hook||'';var bl=(ai.bullets||[]).concat(['','','']);els.b1.value=bl[0]||'';els.b2.value=bl[1]||'';els.b3.value=bl[2]||'';
+      els.emailSubject.value=(ai.email&&ai.email.subject)||'';els.emailBody.value=(ai.email&&ai.email.body)||'';els.socialBody.value=(ai.social&&ai.social.text)||'';
+    }else if(kw.length){
+      chosen=kw.slice(0,3).map(function(r){return r.s;});source='template';
+      var lead=chosen[0];
+      els.hook.value=n+' is prioritizing '+lead.name+(chosen[1]?' and '+chosen[1].name:'')+'. Here is exactly how '+b.name+' would support it, and nothing that doesn’t apply.';
       els.b1.value=lead.name+': '+(lead.desc||'scoped directly to '+n+'’s stated need.');
-      els.b2.value=chosen[1]?chosen[1].s.name+' alongside it, so the work lands without adding a second vendor.':'Scoped to '+n+'’s stated need, not a generic package.';
-      els.b3.value=chosen[2]?chosen[2].s.name+' available as the work expands.':'Clear next step: a short working session to confirm scope and timeline.';
-    }else{els.hook.value='';els.b1.value='';els.b2.value='';els.b3.value='';}
-    var keys=chosen.map(function(r){return r.s.key;});
+      els.b2.value=chosen[1]?chosen[1].name+' alongside it, so the work lands without adding a second vendor.':'Scoped to '+n+'’s stated need, not a generic package.';
+      els.b3.value=chosen[2]?chosen[2].name+' available as the work expands.':'Clear next step: a short working session to confirm scope and timeline.';
+      var tp=templatePack(b,chosen);els.emailSubject.value=tp.subject;els.emailBody.value=tp.body;els.socialBody.value=tp.social;
+    }else{els.hook.value='';els.b1.value='';els.b2.value='';els.b3.value='';els.emailSubject.value='';els.emailBody.value='';els.socialBody.value='';}
+    var keys=chosen.map(function(x){return x.key;});
     els.focus.value=keys[0]||'none';setVisible(keys);
     var hidden=svc.filter(function(x){return keys.indexOf(x.key)<0;});
+    var signals=[];kw.forEach(function(r){r.hits.forEach(function(h){if(signals.length<3&&signals.indexOf(h)<0)signals.push(h);});});
+    var pressure=!chosen.length?'No clear need for '+b.name+' services in these notes':(source==='ai'?'Matched to the meeting notes by AI':'Notes mention '+signals.map(function(x){return '“'+x+'”';}).join(', '));
     d('d-pressure').textContent=pressure;
-    d('d-show').textContent=chosen.length?chosen.map(function(r){return r.s.name;}).join(', '):'Nothing yet. More verified intelligence needed.';
+    d('d-show').textContent=chosen.length?chosen.map(function(x){return x.name;}).join(', '):'Nothing yet. Add more detail from the meeting.';
     d('d-hide').textContent=hidden.map(function(x){return x.name;}).join(', ')||'Nothing';
-    d('d-why').textContent=chosen.length?'Only '+b.name+' services with direct support in the intel are shown. Everything else is left off the client page.':'No '+b.name+' service matches this intel, so IZTIC won’t make one up.';
-    var words=(els.intel.value||'').trim().split(/\s+/).length;
-    d('d-confidence').textContent=chosen.length?(words>25?'High-confidence recommendation':'Working recommendation. Add more evidence to strengthen it.'):'No draft created, no build used';
-    if(chosen.length&&!currentProjectId){if(remainingCredits()<=0){note.textContent='All included builds are used. Tap Reset to refill for a demo.';return;}usage.used=(usage.used||0)+1;currentProjectId='iztic_'+Date.now();localStorage.setItem(USAGE_KEY,JSON.stringify(usage));renderUsage();}
-    d('decision').classList.add('show');lastDecision={show:keys,hide:hidden.map(function(x){return x.key;}),pressure:pressure,brandId:b.id};updateCanvasState();render();
+    d('d-why').textContent=chosen.length?'Only '+b.name+' services that answer what the client said are offered. Everything else stays off the page and out of the email.':'No '+b.name+' service fits these notes, so IZTIC won’t make one up.';
+    d('d-confidence').textContent=!chosen.length?'No draft created, no build used':(source==='ai'?'AI draft · review before anything is sent':'Template draft (AI unavailable) · review before sending');
+    d('packStatus').textContent=source==='ai'?'Written by AI · needs your approval':(source?'Template draft · needs your approval':'');
+    if(chosen.length&&!currentProjectId){usage.used=(usage.used||0)+1;currentProjectId='iztic_'+Date.now();localStorage.setItem(USAGE_KEY,JSON.stringify(usage));renderUsage();}
+    d('decision').classList.add('show');lastDecision={show:keys,hide:hidden.map(function(x){return x.key;}),pressure:pressure,brandId:b.id,source:source};updateCanvasState();render();
+    note.textContent=chosen.length?'Content pack ready. Review, edit, and approve each piece.':'';
     document.querySelectorAll('.step').forEach(function(step){step.open=step.id==='messageStep';});
   }
+  function savePackItem(kind){var b=currentBrand();var n=(els.client.value||'Untitled').trim();var body=kind==='email'?('Subject: '+els.emailSubject.value+'\n\n'+els.emailBody.value):els.socialBody.value;if(!body.trim())return;
+    var id=(currentProjectId||'pack')+'_'+kind;var item={id:id,title:n+' · '+(kind==='email'?'Follow-up email':'LinkedIn post'),client:n,brandId:b.id,type:kind==='email'?'Client email':'Social post',status:'Approved',truth:'verified',body:body,updatedAt:new Date().toISOString()};
+    var at=library.findIndex(function(x){return x.id===id;});if(at>=0)library[at]=item;else library.unshift(item);localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));renderLibrary();renderHome();
+    var btn=d(kind==='email'?'approveEmail':'approveSocial');btn.textContent='Approved ✓';setTimeout(function(){btn.textContent=kind==='email'?'Approve + save email':'Approve + save post';},1400);}
 
   /* ---------- Brands tab ---------- */
-  var BRAND_FIELDS=[['name','Brand name'],['wordmark','Wordmark (logo text)'],['sub','Tagline'],['website','Website'],['headline','Headline (wrap a word in *stars* to highlight it)'],['about','About'],['values','Values (separate with |)'],['proof','Proof line'],['cta','Closing line ({client} = client name)'],['ctaSub','Closing sub-line'],['web','Web shown on sheet'],['email','Email'],['phone','Phone']];
+  var BRAND_FIELDS=[['name','Brand name'],['wordmark','Wordmark (logo text)'],['sub','Tagline'],['website','Website'],['headline','Headline (wrap a word in *stars* to highlight it)'],['about','About'],['values','Values (separate with |)'],['proof','Proof line'],['voice','Voice (how AI should write for this brand)'],['cta','Closing line ({client} = client name)'],['ctaSub','Closing sub-line'],['web','Web shown on sheet'],['email','Email'],['phone','Phone']];
   function renderBrands(){if(!editingBrandId||!brands.some(function(b){return b.id===editingBrandId;}))editingBrandId=currentBrand().id;
     d('brandList').innerHTML=brands.map(function(b){return '<button type="button" class="brandtile'+(b.id===editingBrandId?' active':'')+'" data-brand="'+b.id+'"><span class="dots"><i style="background:'+b.colors.brandPrimary+'"></i><i style="background:'+b.colors.brandAccent+'"></i></span><span><b>'+esc(b.name)+'</b><small>'+parseServices(b).length+' services'+(b.website?' · '+esc(b.website.replace(/^https?:\/\//,'')):'')+'</small></span></button>';}).join('')+'<button type="button" class="mini" id="addBrandBtn" style="padding:12px;font:800 10px Archivo,sans-serif;letter-spacing:1px">+ Add brand</button>';
     var b=brands.find(function(x){return x.id===editingBrandId;});
-    var f=BRAND_FIELDS.map(function(p){var big=p[0]==='about'||p[0]==='headline';return '<div class="fld"><label>'+p[1]+'</label>'+(big?'<textarea data-bf="'+p[0]+'" style="min-height:60px">'+esc(b[p[0]]||'')+'</textarea>':'<input data-bf="'+p[0]+'" value="'+esc(b[p[0]]||'')+'">')+'</div>';}).join('');
+    var f=BRAND_FIELDS.map(function(p){var big=p[0]==='about'||p[0]==='headline'||p[0]==='voice';return '<div class="fld"><label>'+p[1]+'</label>'+(big?'<textarea data-bf="'+p[0]+'" style="min-height:60px">'+esc(b[p[0]]||'')+'</textarea>':'<input data-bf="'+p[0]+'" value="'+esc(b[p[0]]||'')+'">')+'</div>';}).join('');
     var sw=['brandPrimary','brandAccent','brandBg','brandText'].map(function(k,i){return '<div class="swatch"><label>'+['Primary','Accent','Canvas','Text'][i]+'</label><input type="color" data-bc="'+k+'" value="'+b.colors[k]+'"></div>';}).join('');
     d('brandEditor').innerHTML='<div class="kicker">Brand guidelines</div><h2>'+esc(b.name)+'</h2><div class="swatches" style="margin-bottom:14px">'+sw+'</div><div class="row2">'+f+'</div>'+
       '<div class="fld"><label>Services (one per line)</label><textarea data-bf="services">'+esc(b.services||'')+'</textarea></div><p class="help">Format: <b>Service name | One-line description | keywords, that, trigger, it</b>. IZTIC only shows a service when the client intel mentions one of its keywords.</p>'+
@@ -604,6 +635,11 @@
     if(t.dataset.editbrand){editingBrandId=t.dataset.editbrand;showView('brandsView');return;}
     if(t.dataset.open){loadProject(t.dataset.open,false);}});
   d('captureBrand').addEventListener('change',function(){if(generatedDraft&&!generatedDraft.id)generatedDraft.brandId=captureBrand().id;});
+  d('approveEmail').addEventListener('click',function(){savePackItem('email');});
+  d('approveSocial').addEventListener('click',function(){savePackItem('social');});
+  d('copyEmail').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText('Subject: '+els.emailSubject.value+'\n\n'+els.emailBody.value);d('packStatus').textContent='Email copied';});
+  d('copySocial').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(els.socialBody.value);d('packStatus').textContent='Post copied';});
+  d('mailEmail').addEventListener('click',function(){window.location.href='mailto:?subject='+encodeURIComponent(els.emailSubject.value)+'&body='+encodeURIComponent(els.emailBody.value);});
   d('pullBrandBtn').addEventListener('click',pullBrand);
   d('analyzeBtn').addEventListener('click',analyze);
   d('saveDraftBtn').addEventListener('click',function(){persistProject('Draft');});
@@ -620,7 +656,7 @@
   d('rphoto').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){photoData=ev.target.result;renderPhoto();};r.readAsDataURL(f);});
   d('clearphoto').addEventListener('click',function(){photoData='';d('rphoto').value='';renderPhoto();});
   d('printBtn').addEventListener('click',function(){if(persistProject('Approved'))window.print();});
-  d('resetBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}usage={included:5,used:0,bonus:0};try{localStorage.setItem(USAGE_KEY,JSON.stringify(usage));}catch(e){}renderUsage();lastDecision=null;currentProjectId=null;['client','intel','hook','b1','b2','b3','rname','rtitle','rphone','remail'].forEach(function(k){els[k].value='';});loadBrandColors();fillServiceSelects([]);photoData='';d('rphoto').value='';d('decision').classList.remove('show');document.querySelectorAll('.step').forEach(function(s){s.open=false;});o.brandStatus.textContent=currentBrand().name+' brand loaded.';renderPhoto();updateCanvasState();note.textContent='Fresh workspace ready · 5 builds refilled';});
+  d('resetBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}usage={included:5,used:0,bonus:0};try{localStorage.setItem(USAGE_KEY,JSON.stringify(usage));}catch(e){}renderUsage();lastDecision=null;currentProjectId=null;['client','contact','intel','hook','b1','b2','b3','emailSubject','emailBody','socialBody','rname','rtitle','rphone','remail'].forEach(function(k){els[k].value='';});loadBrandColors();fillServiceSelects([]);photoData='';d('rphoto').value='';d('decision').classList.remove('show');document.querySelectorAll('.step').forEach(function(s){s.open=false;});o.brandStatus.textContent=currentBrand().name+' brand loaded.';renderPhoto();updateCanvasState();note.textContent='Fresh workspace ready · 5 builds refilled';});
   document.querySelectorAll('.step').forEach(function(step){step.addEventListener('toggle',function(){if(step.open)document.querySelectorAll('.step').forEach(function(x){if(x!==step)x.open=false;});});});
   d('brandsView').addEventListener('click',async function(e){var t=e.target.closest('button');if(!t)return;
     if(t.dataset.brand){editingBrandId=t.dataset.brand;renderBrands();return;}

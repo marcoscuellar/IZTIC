@@ -57,6 +57,10 @@ module.exports = async (req, res) => {
     const out = await callGateway(token, { max_tokens: 1, messages: [{ role: 'user', content: 'Hi' }] });
     return res.status(out.r.ok ? 200 : 502).json({ ok: out.r.ok, status: out.r.status, auth: process.env.AI_GATEWAY_API_KEY ? 'key' : 'oidc', model: out.model, detail: out.detail || '' });
   }
+  if (req.method === 'GET' && req.query && req.query.selftest) {
+    req.body = { brand: { name: 'OLLIN', sub: 'Earn the conversation.', about: 'OLLIN finds the one thing worth acting on, verifies it, and puts it in front of a person who decides.', voice: 'A sharp senior rep. Short declaratives. No hype, no exclamation marks, no emoji.', cta: 'Let’s talk.', services: [{ name: 'Signals', desc: 'Hiring, funding, and leadership moves worth acting on.' }, { name: 'Client mapping', desc: 'Know who matters: the buyer who owns the pain.' }, { name: 'Campaigns', desc: 'Outreach drafts grounded in verified facts.' }, { name: 'Redeploy', desc: 'Find the next seat before a consultant rolls off.' }] }, client: 'High5', contact: 'Jordan Lee, Director of Technology', sender: 'Marcos Cuellar', intel: 'High5 is creating a Center of Excellence for AI enablement. They want to find enterprise accounts starting AI programs, know who to call, and start outreach in Q1.' };
+    req.method = 'POST'; delete req.headers.origin;
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const origin = req.headers.origin || '';
   if (origin && !origin.includes(req.headers.host || '')) return res.status(403).json({ error: 'Not allowed' });
@@ -80,7 +84,7 @@ ${clip(body.intel, 4000)}`;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
-    const out = await callGateway(token, { max_tokens: 1800, temperature: 0.5, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }, controller.signal);
+    const out = await callGateway(token, { max_tokens: 6000, messages: [{ role: 'system', content: systemPrompt(brand) }, { role: 'user', content: user }] }, controller.signal);
     const r = out.r;
     clearTimeout(timer);
     if (!r.ok) { console.error('gateway', r.status, out.detail); return res.status(502).json({ error: 'AI gateway error ' + r.status }); }
